@@ -1,0 +1,88 @@
+<div class="blank-layout-container justify-content-center align-items-center bg-light-primary">
+    <div class="position-relative row w-100 h-100 bg-gredient justify-content-center">
+        <div class="col-lg-4 d-flex align-items-center">
+            <mat-card class="cardWithShadow boxed-auth">
+                <mat-card-content class="p-32">
+                    <div class="text-center">
+                        <a [routerLink]="['/dashboard']">
+                            <img src="./assets/ images/logos/dark-logo.svg" class="align-middle m-2" alt="logo" />
+                        </a>
+                    </div>
+
+                    <!-- Display success/error messages -->
+                    <div *ngIf="successMessage" class="mat-elevation-z2 m-t-16 p-16 text-center" style="background-color: #d4edda; color: #155724; border-radius: 4px;">
+                        {{ successMessage }}
+                    </div>
+                    <div *ngIf="errorMessage" class="mat-elevation-z2 m-t-16 p-16 text-center" style="background-color: #f8d7da; color: #721c24; border-radius: 4px;">
+                        {{ errorMessage }}
+                    </div>
+
+                    <div class="row m-t-24 custom-row">
+                        <div class="col-12 col-sm-6">
+                            <button mat-stroked-button class="w-100">
+                <div class="d-flex align-items-center">
+                  <img
+                    src="/assets/images/svgs/google-icon.svg"
+                    alt="Google"
+                    width="16"
+                    class="m-r-8"
+                  />
+                  Sign up with Google
+                </div>
+              </button>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <button mat-stroked-button class="w-100 d-flex align-items-center">
+                <div class="d-flex align-items-center">
+                  <img
+                    src="/assets/images/svgs/facebook-icon.svg"
+                    alt="Facebook"
+                    width="40"
+                    class="m-r-4"
+                  />
+                  Sign up with FB
+                </div>
+              </button>
+                        </div>
+                    </div>
+
+                    <div class="or-border m-t-30">or sign up with</div>
+
+                    <form class="m-t-30" (ngSubmit)="onregisterUser()">
+                        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">User Name</mat-label>
+                        <mat-form-field appearance="outline" class="w-100" color="primary">
+                            <input matInput [(ngModel)]="registerData.username" name="username" required aria-label="User Name" placeholder="Enter your username" />
+                            <mat-error *ngIf="registerData.username === ''">Username is required</mat-error>
+                        </mat-form-field>
+
+                        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">Email Address</mat-label>
+                        <mat-form-field appearance="outline" class="w-100" color="primary">
+                            <input matInput type="email" [(ngModel)]="registerData.email" name="email" required aria-label="Email Address" placeholder="Enter your email" />
+                            <mat-error *ngIf="registerData.email === ''">Email is required</mat-error>
+                        </mat-form-field>
+
+                        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">Password</mat-label>
+                        <mat-form-field appearance="outline" class="w-100" color="primary">
+                            <input matInput type="password" [(ngModel)]="registerData.password" name="password" required aria-label="Password" placeholder="Enter your password" />
+                            <mat-error *ngIf="registerData.password === ''">Password is required</mat-error>
+                        </mat-form-field>
+
+                        <button type="submit" mat-flat-button color="primary" class="w-100 m-t-16">
+              Sign Up
+            </button>
+                    </form>
+
+                    <span class="d-block f-w-500 text-center m-t-24">
+            Already have an Account?
+            <a
+              [routerLink]="['/authentication/login']"
+              class="text-decoration-none text-primary f-w-500 f-s-14"
+            >
+              Sign In
+            </a>
+          </span>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
